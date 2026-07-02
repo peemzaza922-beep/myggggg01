@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พลังงานหมุนเวียน และ กระบวนการกลั่นน้ำมันดิบ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #047857; /* Emerald Green */
+            --primary-light: #10b981;
+            --secondary-color: #1e293b; /* Slate */
+            --accent-color: #f59e0b; /* Amber */
+            --oil-color: #334155;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 60px;
+        }
+
+        /* Hero Banner */
+        .header-banner {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-banner h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .header-banner p {
+            font-size: 1.15rem;
+            color: #d1fae5;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Container & Navigation */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .quick-nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            overflow-x: auto;
+            padding: 10px 0;
+            scrollbar-width: thin;
+        }
+
+        .quick-nav a {
+            background-color: white;
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid var(--primary-color);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .quick-nav a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-oil {
+            border-top: 6px solid var(--oil-color);
+        }
+
+        .card-eco {
+            border-top: 6px solid var(--primary-light);
+        }
+
+        /* Typography */
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .card-oil h2 {
+            color: var(--oil-color);
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h4 {
+            color: #0f766e;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #475569;
+        }
+
+        /* Info Boxes */
+        .highlight-box {
+            background-color: #ecfdf5;
+            border-left: 5px solid var(--primary-light);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-box.oil {
+            background-color: #f1f5f9;
+            border-left-color: var(--oil-color);
+        }
+
+        /* Grids for Energy Sources */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .energy-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .energy-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+
+        .energy-item h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        /* Lists */
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+            color: #475569;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+
+        .pros-cons li {
+            list-style: none;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .pros-cons li.pro::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .pros-cons li.con::before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Styled Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            text-align: left;
+        }
+
+        thead {
+            background-color: var(--oil-color);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        td {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .badge-gas { background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: bold;}
+        .badge-liquid { background: #fef08a; color: #854d0e; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: bold;}
+        .badge-solid { background: #e2e8f0; color: #334155; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: bold;}
+
+    </style>
+</head>
+<body>
+
+    <div class="header-banner">
+        <h1>วิวัฒนาการพลังงาน: หมุนเวียน & ฟอสซิล</h1>
+        <p>สรุปเนื้อหาเปรียบเทียบแหล่งพลังงานแห่งอนาคต (พลังงานหมุนเวียน) และ กระบวนการนำพลังงานดั้งเดิมมาใช้ (การกลั่นน้ำมันดิบ)</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="quick-nav">
+            <a href="#overview">1. ภาพรวมพลังงานหมุนเวียน</a>
+            <a href="#processes">2. กระบวนการทำงานแต่ละประเภท</a>
+            <a href="#applications">3. การประยุกต์ใช้ & ความท้าทาย</a>
+            <a href="#crude-oil">4. กระบวนการกลั่นน้ำมันดิบ</a>
+        </div>
+
+        <!-- SECTION 1 -->
+        <div class="card card-eco" id="overview">
+            <h2>🌍 1. ภาพรวมและนิยามของพลังงานหมุนเวียน</h2>
+            
+            <div class="highlight-box">
+                <strong>พลังงานที่หมุนเวียนได้ไม่รู้จบ (Renewable Energy)</strong><br>
+                <p><strong>จุดเปลี่ยนสำคัญ:</strong> เป็นพลังงานที่มีโอกาสหมดไปน้อยกว่าพลังงานจากเชื้อเพลิงฟอสซิล และช่วยลดผลกระทบต่อสิ่งแวดล้อม</p>
+                <p><strong>นิยาม:</strong> พลังงานที่ได้จากแหล่งธรรมชาติซึ่งสามารถเกิดขึ้นใหม่หรือทดแทนได้อย่างต่อเนื่องในช่วงเวลาสั้นเมื่อเทียบกับการใช้ของมนุษย์ <em>(สัญลักษณ์อนันต์ Infinity: การเปลี่ยนผ่านจากแท่นขุดเจาะน้ำมัน สู่ดวงอาทิตย์แห่งพลังงานสะอาด)</em></p>
+            </div>
+
+            <h3>6 ขุมพลังจากธรรมชาติ</h3>
+            <ul>
+                <li>พลังงานแสงอาทิตย์ (Solar Energy)</li>
+                <li>พลังงานลม (Wind Energy)</li>
+                <li>พลังงานน้ำ (Hydropower)</li>
+                <li>พลังงานชีวมวล (Biomass Energy)</li>
+                <li>พลังงานความร้อนใต้พิภพ (Geothermal Energy)</li>
+                <li>พลังงานจากคลื่นและน้ำขึ้นน้ำลง (Wave/Tidal)</li>
+            </ul>
+
+            <h3>เจาะลึกแหล่งพลังงาน</h3>
+            <div class="grid-2">
+                <div class="energy-item">
+                    <h4>☀️ พลังงานแสงอาทิตย์ (Solar)</h4>
+                    <ul>
+                        <li><strong>แหล่งที่มา:</strong> รังสีของดวงอาทิตย์ (ใช้แผงโซลาร์เซลล์ / ระบบสุริยะ)</li>
+                        <li><strong>จุดเด่น:</strong> สะอาด ต้นทุนการผลิตไฟฟ้าลดลงในระยะยาว</li>
+                        <li><strong>ข้อจำกัด:</strong> ประสิทธิภาพขึ้นอยู่กับสภาพอากาศและช่วงเวลาที่มีแสงแดด</li>
+                    </ul>
+                </div>
+                <div class="energy-item">
+                    <h4>🌬️ พลังงานลม (Wind)</h4>
+                    <ul>
+                        <li><strong>แหล่งที่มา:</strong> เปลี่ยนพลังงานจลน์ของลมเป็นพลังงานไฟฟ้าด้วยกังหัน</li>
+                        <li><strong>จุดเด่น:</strong> ไม่ปล่อยก๊าซเรือนกระจกระหว่างการผลิตไฟฟ้า</li>
+                        <li><strong>ข้อจำกัด:</strong> กำลังผลิตผันแปรตามความเร็วลม (เหมาะกับพื้นที่ลมแรงสม่ำเสมอ)</li>
+                    </ul>
+                </div>
+                <div class="energy-item">
+                    <h4>💧 พลังงานน้ำ (Hydropower)</h4>
+                    <ul>
+                        <li><strong>แหล่งที่มา:</strong> การไหลของน้ำหมุนกังหัน (เขื่อน/โรงไฟฟ้าขนาดเล็ก)</li>
+                        <li><strong>จุดเด่น:</strong> ผลิตไฟฟ้าได้ต่อเนื่องและมีประสิทธิภาพสูง</li>
+                        <li><strong>ข้อจำกัด:</strong> อาจส่งผลกระทบต่อระบบนิเวศและชุมชนในพื้นที่</li>
+                    </ul>
+                </div>
+                <div class="energy-item">
+                    <h4>🌱 พลังงานชีวมวล (Biomass)</h4>
+                    <ul>
+                        <li><strong>แหล่งที่มา:</strong> วัสดุอินทรีย์ (เศษไม้ แกลบ ฟางข้าว กากอ้อย มูลสัตว์)</li>
+                        <li><strong>จุดเด่น:</strong> ช่วยใช้ประโยชน์จากวัสดุเหลือใช้ทางการเกษตร</li>
+                        <li><strong>ข้อจำกัด:</strong> ต้องมีการจัดการวัตถุดิบและการปล่อยมลพิษอย่างเหมาะสม</li>
+                    </ul>
+                </div>
+                <div class="energy-item">
+                    <h4>🌋 ความร้อนใต้พิภพ (Geothermal)</h4>
+                    <ul>
+                        <li><strong>แหล่งที่มา:</strong> ความร้อนจากใต้พื้นโลกเพื่อผลิตไฟฟ้าหรือให้ความร้อน</li>
+                        <li><strong>จุดเด่น:</strong> ผลิตพลังงานได้อย่างต่อเนื่อง</li>
+                        <li><strong>ข้อจำกัด:</strong> ใช้ได้เฉพาะพื้นที่ที่มีศักยภาพทางธรณีวิทยา</li>
+                    </ul>
+                </div>
+                <div class="energy-item">
+                    <h4>🌊 พลังงานคลื่นและน้ำขึ้นน้ำลง (Wave/Tidal)</h4>
+                    <ul>
+                        <li><strong>แหล่งที่มา:</strong> การเคลื่อนที่ของคลื่นทะเลหรือระดับน้ำขึ้นลง</li>
+                        <li><strong>จุดเด่น:</strong> เป็นแหล่งพลังงานสะอาดที่มีศักยภาพสูงในพื้นที่ชายฝั่ง</li>
+                        <li><strong>ข้อจำกัด:</strong> เทคโนโลยียังมีต้นทุนค่อนข้างสูงและใช้งานในวงจำกัด</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="card card-eco" id="processes">
+            <h2>⚙️ 2. กระบวนการทำงานของพลังงานแต่ละประเภท</h2>
+
+            <h3>พลังงานแสงอาทิตย์ (ปรากฏการณ์โฟโตโวลตาอิก)</h3>
+            <ul>
+                <li>โฟตอน (Photon) จากแสงตกกระทบสารกึ่งตัวนำ (ซิลิคอน ชั้น N-type / P-type)</li>
+                <li>พลังงานแสงทำให้อิเล็กตรอนหลุดจากตำแหน่ง เกิดการเคลื่อนที่</li>
+                <li>การเคลื่อนที่สร้าง <strong>กระแสไฟฟ้ากระแสตรง (DC)</strong></li>
+            </ul>
+            <div class="highlight-box">
+                <strong>การแปลงกระแสไฟฟ้า:</strong> แสงอาทิตย์ (รังสี) ➔ กระแสตรง (DC) ➔ <strong>อินเวอร์เตอร์ (Inverter)</strong> ➔ กระแสสลับ (AC) เพื่อใช้ในบ้านหรือส่งเข้าระบบสายส่ง
+                <ul class="pros-cons" style="margin-top: 10px;">
+                    <li class="pro"><strong>ข้อดี:</strong> พลังงานสะอาด, ไม่ปล่อยมลพิษ, ลดค่าไฟระยะยาว, เหมาะกับพื้นที่ห่างไกล</li>
+                    <li class="con"><strong>ข้อเสีย:</strong> ต้นทุนติดตั้งสูง, ผลิตไฟลดลงตอนเมฆมาก/ฝนตก, กลางคืนผลิตไม่ได้ (หากไม่มีแบตเตอรี่)</li>
+                </ul>
+            </div>
+
+            <h3>พลังงานน้ำ (เปลี่ยนแรงโน้มถ่วงเป็นการเคลื่อนที่)</h3>
+            <ul>
+                <li><strong>กักเก็บน้ำ (Reservoir):</strong> น้ำระดับสูงมี "พลังงานศักย์"</li>
+                <li><strong>ท่อส่งน้ำ (Penstock):</strong> น้ำไหลลงสู่ที่ต่ำ เปลี่ยนเป็น "พลังงานจลน์"</li>
+                <li><strong>กังหันน้ำ (Turbine):</strong> แรงดันน้ำปะทะใบพัด ทำให้กังหันหมุน</li>
+                <li><em>กระบวนการแปลงพลังงาน: พลังงานศักย์ ➔ พลังงานจลน์ ➔ พลังงานกล ➔ พลังงานไฟฟ้า</em></li>
+            </ul>
+
+            <h3>พลังงานชีวมวล (เปลี่ยนของเสียการเกษตรเป็นความร้อน)</h3>
+            <ul>
+                <li><strong>วัตถุดิบ:</strong> แกลบ, ฟางข้าว, ชานอ้อย, เศษไม้, ซังข้าวโพด, กะลาปาล์ม, มูลสัตว์</li>
+                <li><strong>Step 1 (รวบรวม):</strong> คัดแยกและลดความชื้นวัสดุอินทรีย์</li>
+                <li><strong>Step 2 (เผาไหม้/Boiler):</strong> สร้างความร้อนในหม้อไอน้ำ</li>
+                <li><strong>Step 3 (ไอน้ำแรงดันสูง):</strong> ต้มน้ำให้เดือดกลายเป็นไอน้ำแรงดันสูงไปหมุนกังหัน</li>
+                <li><em>กระบวนการแปลงพลังงาน: พลังงานเคมี ➔ พลังงานความร้อน ➔ พลังงานกล ➔ พลังงานไฟฟ้า</em></li>
+            </ul>
+            <ul class="pros-cons">
+                <li class="pro"><strong>ข้อดี:</strong> ลดการเผาทิ้งในที่โล่ง, ผลิตในประเทศ, เดินเครื่องต่อเนื่องได้หากวัตถุดิบพอ</li>
+                <li class="con"><strong>ข้อเสีย:</strong> ต้องจัดการวัตถุดิบสม่ำเสมอ, มีมลพิษทางอากาศ (ฝุ่นละออง), ประสิทธิภาพขึ้นกับความชื้น</li>
+            </ul>
+
+            <h3>ความร้อนใต้พิภพ (ดึงพลังงานจากแกนโลก)</h3>
+            <ul>
+                <li>เจาะบ่อลึกสู่ชั้นหินที่มีน้ำร้อนหรือไอน้ำสะสม (Production Well)</li>
+                <li>ลำเลียงของเหลวอุณหภูมิสูงสู่โรงไฟฟ้าบนผิวดินเพื่อหมุนกังหัน</li>
+                <li>สูบน้ำที่เย็นลงกลับใต้ดินเพื่อรักษาแรงดันและปริมาณทรัพยากร (Injection Well)</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="card card-eco" id="applications">
+            <h2>💡 3. การประยุกต์ใช้ ผลกระทบ และความท้าทาย</h2>
+            
+            <h3>พลังงานหมุนเวียนรอบตัวเรา</h3>
+            <ul>
+                <li><strong>บนหลังคาบ้าน / อาคาร:</strong> ติดตั้งแผงโซลาร์เซลล์</li>
+                <li><strong>ริมถนน:</strong> ใช้ไฟถนนพลังงานแสงอาทิตย์</li>
+                <li><strong>ระบบขนส่ง / ท้องถนน:</strong> ใช้เชื้อเพลิงชีวภาพหรือไฟฟ้าจากแหล่งพลังงานสะอาด</li>
+                <li><strong>ในฟาร์มเกษตร:</strong> ผลิตก๊าซชีวภาพจากมูลสัตว์เพื่อใช้หุงต้ม</li>
+                <li><strong>แหล่งน้ำ:</strong> ใช้เครื่องสูบน้ำพลังงานแสงอาทิตย์</li>
+            </ul>
+
+            <h3>ความยั่งยืน (Sustainable Development)</h3>
+            <p>เกิดจากความสมดุลของ 3 ส่วนหลัก (Venn Diagram):</p>
+            <ul>
+                <li><strong>สิ่งแวดล้อม:</strong> ลดการเปลี่ยนแปลงสภาพภูมิอากาศ และลดการปล่อยก๊าซคาร์บอนไดออกไซด์</li>
+                <li><strong>เศรษฐกิจ:</strong> ส่งเสริมการเติบโตทางเศรษฐกิจควบคู่กับการอนุรักษ์สิ่งแวดล้อม</li>
+                <li><strong>ความมั่นคง:</strong> สนับสนุนการใช้ทรัพยากรอย่างมีประสิทธิภาพและเพิ่มความมั่นคงด้านพลังงาน</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>พลังขับเคลื่อนสู่โลกที่ดีกว่า:</strong>
+                ลดมลพิษ (ลดก๊าซเรือนกระจก) ➔ เลิกพึ่งพา (เชื้อเพลิงฟอสซิล) ➔ มั่นคง (ด้านพลังงาน) ➔ เติบโต (สร้างงาน/เศรษฐกิจ) ➔ ยั่งยืน (ใช้ทรัพยากรทดแทนได้)
+            </div>
+
+            <h3>ความท้าทายที่ต้องก้าวผ่าน</h3>
+            <ul class="pros-cons">
+                <li class="con"><strong>ความผันผวน:</strong> การผลิตไฟฟ้าบางประเภทขึ้นอยู่กับสภาพอากาศ</li>
+                <li class="con"><strong>ต้นทุนแรกเข้า:</strong> ต้องใช้เงินลงทุนเริ่มต้นค่อนข้างสูง</li>
+                <li class="con"><strong>โครงสร้างพื้นฐาน:</strong> จำเป็นต้องมีระบบกักเก็บพลังงานหรือระบบไฟฟ้าที่รองรับความผันผวน</li>
+                <li class="con"><strong>พื้นที่และนิเวศ:</strong> บางโครงการอาจส่งผลกระทบต่อพื้นที่และระบบนิเวศหากวางแผนไม่เหมาะสม</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="card card-oil" id="crude-oil">
+            <h2>🛢️ 4. กระบวนการกลั่นน้ำมันดิบ (Fractional Distillation)</h2>
+            
+            <div class="highlight-box oil">
+                <strong>หลักการทำงาน:</strong><br>
+                นำน้ำมันดิบ (Crude Oil) ไปเผาในเตา (Furnace) ที่อุณหภูมิ <strong>350 - 400 °C</strong> แล้วส่งเข้าไปในหอกลั่น สารประกอบไฮโดรคาร์บอนจะถูกแยกชั้นตาม <strong>"จุดเดือด"</strong> และ <strong>"จำนวนอะตอมคาร์บอน"</strong> 
+                <br><br><em>*จุดเดือดต่ำ/คาร์บอนน้อยจะลอยขึ้นยอดหอ ส่วนจุดเดือดสูง/คาร์บอนมากจะตกลงก้นหอ</em>
+            </div>
+
+            <h3>ตารางผลิตภัณฑ์จากหอกลั่น (เรียงจากยอดหอ ลง ก้นหอ)</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ผลิตภัณฑ์</th>
+                            <th>จำนวนคาร์บอน (C)</th>
+                            <th>จุดเดือด (°C)</th>
+                            <th>สถานะ</th>
+                            <th>การใช้งานหลัก</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ก๊าซปิโตรเลียม</strong><br>(Petroleum Gas)</td>
+                            <td>1 - 4</td>
+                            <td>&lt; 30 °C<br><em>(&lt; 25 °C)</em></td>
+                            <td><span class="badge-gas">แก๊ส</span></td>
+                            <td>ก๊าซหุงต้ม (LPG), วัตถุดิบปิโตรเคมี</td>
+                        </tr>
+                        <tr>
+                            <td><strong>น้ำมันเบนซิน</strong><br>(Gasoline)</td>
+                            <td>6 - 12</td>
+                            <td>25 - 60 °C<br><em>(ถึง ~170 °C)*</em></td>
+                            <td><span class="badge-liquid">เหลว</span></td>
+                            <td>เชื้อเพลิงรถยนต์ / เครื่องยนต์เบนซิน</td>
+                        </tr>
+                        <tr>
+                            <td><strong>แนฟทา</strong><br>(Naphtha / ตัวทำละลาย)</td>
+                            <td>5 - 7</td>
+                            <td>60 - 180 °C</td>
+                            <td><span class="badge-liquid">เหลว</span></td>
+                            <td>วัตถุดิบปิโตรเคมี, ตัวทำละลายเคมี</td>
+                        </tr>
+                        <tr>
+                            <td><strong>น้ำมันก๊าด</strong><br>(Kerosene)</td>
+                            <td>10 - 14</td>
+                            <td>180 - 220 °C<br><em>(170-250 °C)*</em></td>
+                            <td><span class="badge-liquid">เหลว</span></td>
+                            <td>เชื้อเพลิงเครื่องบินเจ็ต (ไอพ่น), ตะเกียง</td>
+                        </tr>
+                        <tr>
+                            <td><strong>น้ำมันดีเซล</strong><br>(Diesel)</td>
+                            <td>14 - 19</td>
+                            <td>220 - 250 °C<br><em>(250-340 °C)*</em></td>
+                            <td><span class="badge-liquid">เหลว</span></td>
+                            <td>เชื้อเพลิงรถบรรทุก, รถบัส, เครื่องดีเซล</td>
+                        </tr>
+                        <tr>
+                            <td><strong>น้ำมันเตา</strong><br>(Fuel Oil)</td>
+                            <td>> 19</td>
+                            <td>250 - 300 °C</td>
+                            <td><span class="badge-liquid">เหลวหนืด</span></td>
+                            <td>เชื้อเพลิงโรงงานอุตสาหกรรม, เรือเดินทะเล</td>
+                        </tr>
+                        <tr>
+                            <td><strong>น้ำมันหล่อลื่น</strong><br>(Lubricating Oil)</td>
+                            <td>> 19</td>
+                            <td>300 - 350 °C</td>
+                            <td><span class="badge-solid">เหลวข้น</span></td>
+                            <td>น้ำมันเครื่องจักรและเครื่องยนต์</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ยางมะตอย</strong><br>(Bitumen)</td>
+                            <td>> 19</td>
+                            <td>> 350 °C</td>
+                            <td><span class="badge-solid">กึ่งแข็ง/แข็ง</span></td>
+                            <td>วัสดุทำถนน, ยาแนวกันน้ำ, วัสดุมุงหลังคา</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
